@@ -117,6 +117,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      will-change: transform;
+      transform: translateZ(0);
     }
 
     .stf-page.menu-page-wrap {
@@ -124,18 +126,34 @@
       background-color: var(--crimson-frame);
     }
 
-    /* Vibrant Crimson Cover with Subtle White Food Line-Art Doodles */
+    /* Full-Bleed Red Front & Back Cover (Centered Logo) */
     .cover-sheet {
       position: relative;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 50% 42%, #F0372E 0%, #E52B23 58%, #C91D16 100%);
+      background: linear-gradient(160deg, #E52B23 0%, #D92323 55%, #B81A14 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       padding: 24px;
+      overflow: hidden;
+    }
+
+    /* Inner Warm Cream Paper Sheet (Optimized for smooth 60fps mobile flipping) */
+    .paper-sheet {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background-color: var(--cream);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 12px 16px;
+      border-radius: 6px;
+      box-shadow: inset 12px 0 18px -12px rgba(60, 30, 10, 0.14);
+      transform: translateZ(0);
     }
 
     .cover-doodles {
@@ -502,7 +520,7 @@
     function getLogoSVG(idSuffix = 'front') {
       const filterId = `logoShadow-${idSuffix}`;
       return `
-        <svg viewBox="0 0 300 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Next Chapter Logo">
+        <svg viewBox="20 15 260 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Next Chapter Logo">
           <defs>
             <filter id="${filterId}" x="-10%" y="-10%" width="125%" height="125%">
               <feDropShadow dx="1.2" dy="2" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.22"/>
@@ -1097,7 +1115,7 @@
             <div class="food-visual">
               <div class="red-accent-circle"></div>
               <div class="food-photo-wrap">
-                <img src="${cat.image}" alt="${cat.featuredDish}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
+                <img src="${cat.image}" alt="${cat.featuredDish}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${fallback}';" />
               </div>
             </div>
           </div>
@@ -1117,7 +1135,7 @@
             <div class="food-visual img-right">
               <div class="red-accent-circle"></div>
               <div class="food-photo-wrap">
-                <img src="${cat.image}" alt="${cat.featuredDish}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
+                <img src="${cat.image}" alt="${cat.featuredDish}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${fallback}';" />
               </div>
             </div>
           </div>
@@ -1222,11 +1240,12 @@
         usePortrait: true,
         showCover: true,
         drawShadow: true,
-        maxShadowOpacity: 0.55,
-        flippingTime: 800,
+        maxShadowOpacity: 0.25,
+        flippingTime: 380,
         mobileScrollSupport: false,
         startPage: 0,
-        showPageCorners: false
+        showPageCorners: false,
+        swipeDistance: 20
       });
 
       pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .stf-page'));
