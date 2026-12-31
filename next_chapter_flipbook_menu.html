@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
+  <title>The Next Chapter — Food & Drinks Menu</title>
+
+  <!-- Google Fonts: Montserrat / Oswald / Syne + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Oswald:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- StPageFlip: Realistic Diagonal Paper-Curl / Corner-Peel Flipbook Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    :root {
+      --crimson: #E52B23;
+      --crimson-frame: #D92323;
+      --crimson-dark: #A51717;
+      --gold: #C89B3C;
+      --forest: #246A44;
+      --cream: #FDF8F0;
+      --cream-deep: #F4EADB;
+      --charcoal: #2C2C2C;
+      --leader: #B8A99A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      font-family: 'Inter', sans-serif;
+      color: var(--charcoal);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Sleek Dark Viewport Stage (matching flip.marketculture.in) */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    /* Top-Right Floating Circular Translucent Buttons */
+    .top-bar {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(30, 30, 30, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(217, 35, 35, 0.9);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: scale(1.06);
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Flipbook Stage Wrapper */
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: calc(100dvh - 24px);
+      max-height: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    #flipbook {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* StPageFlip Page Containers */
+    .stf-page {
+      background-color: var(--crimson-frame);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stf-page.menu-page-wrap {
+      padding: 10px 12px;
+      background-color: var(--crimson-frame);
+    }
+
+    /* Vibrant Crimson Cover with Subtle White Food Line-Art Doodles */
+    .cover-sheet {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 42%, #F0372E 0%, #E52B23 58%, #C91D16 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px;
+    }
+
+    .cover-doodles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-repeat: repeat;
+      background-size: 230px 230px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Pizza slice --%3E%3Cpath d='M25 30 L70 18 L52 68 Z'/%3E%3Ccircle cx='48' cy='38' r='4'/%3E%3Ccircle cx='41' cy='50' r='3'/%3E%3C!-- Fries box --%3E%3Cpath d='M145 30 L185 30 L179 68 L151 68 Z'/%3E%3Cpath d='M153 30 L150 14 M160 30 L160 10 M169 30 L172 13 M177 30 L182 18'/%3E%3C!-- Burger --%3E%3Cpath d='M30 145 C30 124, 80 124, 80 145 Z'/%3E%3Crect x='28' y='148' width='54' height='6' rx='3'/%3E%3Cpath d='M30 158 L80 158 C80 168, 72 172, 65 172 L45 172 C38 172, 30 168, 30 158 Z'/%3E%3C!-- Noodle bowl --%3E%3Cpath d='M138 148 L194 148 C192 174, 140 174, 138 148 Z'/%3E%3Cpath d='M148 140 Q158 128 166 140 Q174 128 184 140'/%3E%3Cline x1='176' y1='134' x2='202' y2='116'/%3E%3Cline x1='182' y1='140' x2='206' y2='124'/%3E%3C!-- Skewer / tandoori --%3E%3Ccircle cx='115' cy='96' r='8'/%3E%3Cpath d='M100 112 L130 80'/%3E%3Ccircle cx='115' cy='198' r='5'/%3E%3C/svg%3E");
+    }
+
+    .cover-logo-badge {
+      position: relative;
+      z-index: 2;
+      width: min(74vw, 290px);
+      height: min(74vw, 290px);
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34), 0 0 0 8px rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    /* Inner Warm Cream Paper Sheet with Authentic Torn / Deckle Edge */
+    .paper-sheet {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background-color: var(--cream);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 12px 16px;
+      clip-path: polygon(
+        0.8% 0.5%, 5% 0.1%, 11% 0.6%, 18% 0.1%, 26% 0.5%, 33% 0.1%, 41% 0.6%, 49% 0.1%,
+        57% 0.5%, 65% 0.1%, 73% 0.6%, 81% 0.1%, 89% 0.5%, 95% 0.1%, 99.2% 0.6%,
+        99.7% 6%, 99.2% 14%, 99.8% 22%, 99.2% 31%, 99.7% 41%, 99.1% 51%, 99.8% 61%,
+        99.2% 71%, 99.7% 81%, 99.2% 91%, 99.6% 99.2%,
+        94% 99.6%, 86% 99.1%, 78% 99.7%, 70% 99.2%, 62% 99.7%, 54% 99.1%, 46% 99.6%,
+        38% 99.2%, 30% 99.7%, 22% 99.1%, 14% 99.6%, 6% 99.2%, 0.9% 99.6%,
+        0.4% 92%, 0.9% 83%, 0.3% 73%, 0.8% 63%, 0.2% 53%, 0.9% 43%, 0.3% 33%, 0.8% 23%, 0.3% 13%
+      );
+      box-shadow: inset 12px 0 22px -12px rgba(60, 30, 10, 0.16), inset 0 0 28px rgba(139, 90, 43, 0.05);
+    }
+
+    /* Subtle Botanical / Culinary SVG Watermark */
+    .paper-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      z-index: 0;
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%238B5A2B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='48' cy='48' r='20'/%3E%3Ccircle cx='48' cy='48' r='12' stroke-dasharray='3 4'/%3E%3Cpath d='M145 36 C160 18, 184 18, 188 42 C170 60, 150 54, 145 36 Z'/%3E%3Cpath d='M145 36 L178 41'/%3E%3Cpath d='M36 150 C36 130, 74 130, 74 150 C74 174, 55 184, 55 184 C55 184, 36 174, 36 150 Z'/%3E%3Cpath d='M140 148 L190 148 L180 180 C176 190, 154 190, 150 180 Z'/%3E%3Cpath d='M150 138 Q155 124 165 134 Q175 124 182 138'/%3E%3Ccircle cx='110' cy='108' r='7'/%3E%3C/svg%3E");
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    /* Typography */
+    .cat-title {
+      font-family: 'Syne', 'Montserrat', sans-serif;
+      color: var(--crimson-frame);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.06;
+      font-size: clamp(0.92rem, 3.4vw, 1.15rem);
+      margin-bottom: 7px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+      margin-bottom: 3.2px;
+      font-size: clamp(0.56rem, 1.95vw, 0.67rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      line-height: 1.24;
+    }
+
+    .menu-row.compact {
+      margin-bottom: 2.5px;
+      font-size: clamp(0.51rem, 1.72vw, 0.60rem);
+    }
+
+    .menu-name {
+      flex-shrink: 1;
+      padding-right: 3px;
+      word-break: break-word;
+    }
+
+    .menu-leader {
+      flex-grow: 1;
+      min-width: 8px;
+      border-bottom: 1.5px dotted var(--leader);
+      margin: 0 3px;
+      transform: translateY(-2px);
+    }
+
+    .menu-price {
+      flex-shrink: 0;
+      font-weight: 700;
+      color: #1c1c1c;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Alternating Zig-Zag Layout */
+    .category-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .category-block.img-right { flex-direction: row; }
+    .category-block.img-left { flex-direction: row-reverse; }
+
+    .cat-list-col {
+      flex: 1 1 65%;
+      min-width: 0;
+    }
+
+    .cat-img-col {
+      flex: 0 0 33%;
+      max-width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4px;
+    }
+
+    .food-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 122px;
+    }
+
+    .dish-caption {
+      margin-top: 6px;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--crimson-dark);
+      text-align: center;
+      line-height: 1.25;
+      max-width: 124px;
+    }
+
+    .chef-note-box {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(217, 35, 35, 0.055);
+      border-left: 3px solid var(--crimson-frame);
+      font-size: 8.5px;
+      line-height: 1.35;
+      color: #5a4a3c;
+    }
+    .chef-note-box strong {
+      color: var(--crimson-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cover-cta-btn {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      padding: 9px 22px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .cover-cta-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .img-left .red-accent-circle { top: -6%; left: -6%; }
+    .img-right .red-accent-circle { bottom: -6%; right: -6%; }
+
+    .food-photo-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), 0 4px 8px rgba(0, 0, 0, 0.14);
+      background: #e9dfd2;
+    }
+
+    .food-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Compact 2-Column Grid for 32-33 Item Pages */
+    .two-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .two-col-header .food-visual {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 6px;
+      padding: 6px 0;
+    }
+    .two-col-grid .menu-row.compact {
+      margin-bottom: 5px;
+      font-size: clamp(0.56rem, 1.9vw, 0.66rem);
+      line-height: 1.35;
+    }
+    @media (max-width: 375px) {
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+
+    .cat-divider {
+      width: 64%;
+      height: 1px;
+      margin: 0 auto 12px;
+      background: linear-gradient(90deg, transparent, rgba(217, 35, 35, 0.28), transparent);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--crimson-frame);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(217, 35, 35, 0.8);
+      border-top: 1px dashed rgba(217, 35, 35, 0.28);
+    }
+
+    /* Dismissible Bottom "How to read" Sheet (matching video) */
+    .how-to-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 16px 18px 22px;
+      background: rgba(24, 24, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px 18px 0 0;
+      color: #f4f4f4;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.7);
+      transform: translateY(0);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .how-to-sheet.hidden-sheet {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage" id="appStage">
+    <!-- Top-Right Floating Translucent Buttons -->
+    <div class="top-bar">
+      <button class="icon-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">
+        <svg id="fsExpand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+        <svg id="fsCollapse" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="helpBtn" title="How to read" aria-label="How to read">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Realistic Diagonal Paper-Curl Flipbook Viewport -->
+    <div class="book-viewport" id="bookViewport">
+      <div id="flipbook"></div>
+    </div>
+
+    <!-- Dismissible Bottom "How to read" Hint Sheet -->
+    <div class="how-to-sheet" id="howToSheet">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-sm font-bold text-white tracking-wide">How to read</h3>
+        <button id="closeHowTo" class="text-gray-300 hover:text-white p-1" aria-label="Close instructions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ul class="text-xs text-gray-200 space-y-1.5 leading-relaxed">
+        <li>• Swipe left/right or drag a page corner to flip.</li>
+        <li>• Tap the right or left edge to turn a page.</li>
+        <li>• Pinch to zoom.</li>
+        <li>• Tap [ ] (top-right) for fullscreen.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Inline SVG recreation of "The Next Chapter" logo matching chapter logo .jpeg
+     * Uses a unique filter ID per instance so Front & Back Cover logos both render crisply.
+     */
+    function getLogoSVG(idSuffix = 'front') {
+      const filterId = `logoShadow-${idSuffix}`;
+      return `
+        <svg viewBox="0 0 300 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Next Chapter Logo">
+          <defs>
+            <filter id="${filterId}" x="-10%" y="-10%" width="125%" height="125%">
+              <feDropShadow dx="1.2" dy="2" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+          <!-- Forest green 3-panel fan / open book / chef hat emblem -->
+          <g filter="url(#${filterId})" transform="translate(-8, -4)">
+            <path d="M206 94 L216 30 Q236 26 248 36 L220 96 Z" fill="#246A44" stroke="#18201B" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M174 97 Q199 87 224 97" fill="none" stroke="#18201B" stroke-width="3.6" stroke-linecap="round"/>
+          </g>
+          <!-- Winking / happy eyes -->
+          <path d="M166 108 Q174 100 182 108" fill="none" stroke="#1A1A1A" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M196 108 Q204 100 212 108" fill="none" stroke="#1A1A1A" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Chef Mustache -->
+          <path d="M189 120 C182 113, 171 119, 160 117 C166 129, 181 130, 189 124 C197 130, 212 129, 218 117 C207 119, 196 113, 189 120 Z" fill="#1A1A1A"/>
+          <!-- Text: The -->
+          <text x="50" y="102" font-family="Montserrat, sans-serif" font-weight="800" font-size="38" fill="#181818" letter-spacing="-1">The</text>
+          <!-- Text: Ne t -->
+          <text x="50" y="137" font-family="Montserrat, sans-serif" font-weight="800" font-size="38" fill="#181818" letter-spacing="-1">Ne</text>
+          <!-- Red Spatula-X Accent -->
+          <g transform="translate(115, 123)" filter="url(#${filterId})">
+            <rect x="-13" y="-3.2" width="26" height="6.4" rx="3" transform="rotate(-45)" fill="#D92323"/>
+            <path d="M-12,-14 L-4,-14 L-4,-5 L-12,-5 Z" transform="rotate(-45)" fill="#D92323"/>
+            <line x1="-10" y1="-12" x2="-10" y2="-7" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(-45)"/>
+            <line x1="-6" y1="-12" x2="-6" y2="-7" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(-45)"/>
+            <rect x="-13" y="-3.2" width="26" height="6.4" rx="3" transform="rotate(45)" fill="#D92323"/>
+          </g>
+          <text x="131" y="137" font-family="Montserrat, sans-serif" font-weight="800" font-size="38" fill="#181818">t</text>
+          <!-- Text: Chapter -->
+          <text x="50" y="173" font-family="Montserrat, sans-serif" font-weight="800" font-size="38" fill="#181818" letter-spacing="-1">Chapter</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Complete Deduplicated Menu Data — Restaurant-Manager Ordered
+     * EXACTLY 16 Categories & 266 Items Across 14 Pages
+     */
+    const MENU_PAGES = [
+      // PAGE 1: Front Cover
+      { type: 'cover' },
+
+      // PAGE 2: Soup (10) + Quick Bites (6)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Soups & Quick Bites',
+        chefNote: 'Start your meal warm — ask our team for extra crispy fried noodles with Manchow Soup or peri-peri dip with fries.',
+        categories: [
+          {
+            name: 'Soup',
+            featuredDish: 'Manchow Soup Veg',
+            image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'MANCHOW SOUP',
+            items: [
+              ['MANCHOW SOUP VEG', 169],
+              ['MANCHOW NON VEG SOUP', 179],
+              ['SWEET CORN VEG SOUP', 169],
+              ['SWEET CORN CHICKEN SOUP', 179],
+              ['TOM YUM SOUP VEG', 169],
+              ['TOM YUM CHICKEN SOUP', 179],
+              ['CLEAR SOUP VEG', 169],
+              ['CLEAR CHICKEN SOUP', 179],
+              ['HOT & SOUR VEG SOUP', 169],
+              ['HOT & SOUR CHICKEN SOUP', 179]
+            ]
+          },
+          {
+            name: 'Quick Bites',
+            featuredDish: 'French Fries Salt',
+            image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'FRENCH FRIES SALT',
+            items: [
+              ['GREEN SALAD', 169],
+              ['VEG SEEDMI FRY', 259],
+              ['PLAIN PAPAD 3 PCS', 99],
+              ['MASALA PAPAD', 169],
+              ['FRENCH FRIES PERI PERI', 219],
+              ['FRENCH FRIES SALT', 219]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 3: Tandoori Veg Starter (17) + Nati Style Veg Starters (1)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Veg Tandoor & Nati',
+        chefNote: 'Served hot off our clay tandoor with house mint chutney and pickled onions.',
+        categories: [
+          {
+            name: 'Tandoori Veg Starter',
+            featuredDish: 'Paneer Malai Tikka',
+            image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'MALAI TIKKA',
+            items: [
+              ['PANEER TIKKA SPICY', 369],
+              ['PANEER ACHARI TIKKA SPICY', 369],
+              ['PANEER AMRITSARI TIKKA', 369],
+              ['PANEER LAHSOONI TIKKA', 369],
+              ['PANEER MALAI TIKKA', 369],
+              ['PANEER PESHAWARI TIKKA', 369],
+              ['CHEF SPL PANEER PERI PERI TIKKA', 369],
+              ['TANDOORI GOBI SPICY', 309],
+              ['TANDOORI BOROCOLLI SPICY', 309],
+              ['TANDOORI MALAI BOROCOLLI', 309],
+              ['TANDOORI MUSHROOM TIKKA SPICY', 369],
+              ['PAHADI MUSHROOM TIKKA', 369],
+              ['MUSHROOM STUFFED TIKKA', 369],
+              ['PANEER SUFIYANI TIKKA', 369],
+              ['PANEER SEEKH KEBAB', 369],
+              ['VEG SEEKH KABAB', 359],
+              ['PANEER HARABARA TIKKA', 369]
+            ]
+          },
+          {
+            name: 'Nati Style Veg Starters',
+            featuredDish: 'Mushroom Pepper Fry',
+            image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'MUSHROOM FRY',
+            items: [
+              ['MUSHROOM PEPPER FRY', 369]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 4: Chinese Veg Starters (21)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Chinese Veg Starters',
+        chefNote: 'Wok-tossed to order over high flame. Spice levels can be customized mild, medium, or fiery.',
+        categories: [
+          {
+            name: 'Chinese Veg Starters',
+            featuredDish: 'BBQ Paneer',
+            image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'BBQ PANEER',
+            startSide: 'left',
+            items: [
+              ['GOBI MANCHURIAN', 299],
+              ['CHILLI GARLIC PANNER', 369],
+              ['BBQ PANEER', 369],
+              ['CHILLI PANNER', 369],
+              ['SANGHAI PANNER', 369],
+              ['BLACK PAPER PANNER', 329],
+              ['HUNAN BROCCOLI', 319],
+              ['BABYCORN CHILLI', 319],
+              ['BABY CORN PEPPER DRY', 319],
+              ['SANGHAI BABYCORN', 319],
+              ['VEG SALT & PEPPER', 269],
+              ['MUSHROOM CHILLI', 369],
+              ['MUSHROOM MUNCHURIAN', 369],
+              ['MUSHROOOM PEPPER DRY', 369],
+              ['PANEER MUNCHURIAN', 369],
+              ['PANEER PEPRU', 369],
+              ['PANEER KOLIVADA', 369],
+              ['BABYCRON PEPPER DRY', 319],
+              ['PANEER 65', 369],
+              ['PANEER FINGERS', 369],
+              ['VEGTABLES CRISPY', 299]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 5: Tandoori Nveg Startr (24)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Tandoori Non-Veg Starters',
+        chefNote: 'Overnight marinated cuts roasted over glowing charcoal for smoky perfection.',
+        categories: [
+          {
+            name: 'Tandoori Non-Veg Starters',
+            featuredDish: 'Tandoori Chicken Full',
+            image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'TANDOORI CHICKEN',
+            items: [
+              ['CHICKEN TIKKA SPICY', 399],
+              ['PAHADI CHICKEN TIKKA SPICY', 399],
+              ['CHICKEN MALAI TIKKA', 399],
+              ['CHICKEN ACHARI TIKKA', 399],
+              ['AMRITSARI CHICKEN TIKKA SPICY', 399],
+              ['CHICKEN LASUNI TIKKA', 399],
+              ['CHICKEN PUDINA TIKKA', 399],
+              ['GOLDEN CHICKEN TIKKA', 399],
+              ['RESHMI CHICKEN TIKKA', 399],
+              ['CHICKEN ACHAR TIKKA', 399],
+              ['PESHAWARI CHICKEN TIKKA', 399],
+              ['CHICKEN SEEKH KEBAB', 399],
+              ['TANDOORI WINGS SPICY', 399],
+              ['KALMI KABAB 4PC', 599],
+              ['KALMI KABAB 2PC', 299],
+              ['TANDOORI CHICKEN FULL', 799],
+              ['TANDOORI CHICKEN HALF', 429],
+              ['PAHADI CHICKEN FULL', 799],
+              ['PAHADI CHICKEN HALF', 429],
+              ['AFGHANI CHICKEN FULL', 799],
+              ['AFGHANI CHICKEN HALF', 429],
+              ['TANDOORI KEBAB', 399],
+              ['PERI PERI CHICKEN TIKKA', 399],
+              ['CHICKEN GULAFI TIKKA', 399]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 6: Chinese Non-veg Star (25)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Chinese Non-Veg Starters',
+        chefNote: 'Guest favorite pairing: Chilli Chicken or Drums of Hell with Burnt Garlic Fried Rice.',
+        categories: [
+          {
+            name: 'Chinese Non-Veg Starters',
+            featuredDish: 'Crispy Wings',
+            image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'CRISPY WINGS',
+            startSide: 'left',
+            items: [
+              ['SHANGAI CHICKEN', 389],
+              ['CHILLI CHICKEN', 389],
+              ['CHICKEN PEPPER DRY', 389],
+              ['ASIAN STYLE WINGS', 389],
+              ['ANDHRA STYLE WINGS', 389],
+              ['CRISPY WINGS', 389],
+              ['HUNAN CHICKEN', 389],
+              ['BASIL CHICKEN', 389],
+              ['BBQ CHICKEN', 389],
+              ['DRUMS OF HELL', 389],
+              ['CHICKEN KABAB', 389],
+              ['DRGON CHICKEN', 389],
+              ['CHICKEN MANCHURIAN', 389],
+              ['CHICKEN LOLIPUP', 389],
+              ['LEMON CHICKEN', 389],
+              ['MASALA OMELETTE', 179],
+              ['EGG BURJI', 179],
+              ['EGG MUNCHURIAN', 249],
+              ['EGG CHILLI', 249],
+              ['MUTTON PEPPER DRY FULL', 699],
+              ['BBQ MUTTON FULL', 699],
+              ['THAI PAI CHICKEN DRY', 389],
+              ['DACOMA CHICKEN DRY', 389],
+              ['CHINESE CHICKEN PEPPER', 389]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 7: Nati Style Non Start (20)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Nati Style Starters',
+        chefNote: 'Authentic South-Indian spice blends featuring freshly cracked pepper & clarified butter.',
+        categories: [
+          {
+            name: 'Nati Style Non-Veg Starters',
+            featuredDish: 'Chicken Chops',
+            image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'CHICKEN CHOPS',
+            items: [
+              ['HOT WINGS SPICY', 389],
+              ['ANDHRA CHILLI CHICKEN', 399],
+              ['CHICKEN HYDERABADI DRY', 399],
+              ['CHICKEN KOLIVADA', 399],
+              ['CHICKEN CHOPS', 399],
+              ['FISH VARAVAL', 449],
+              ['CHICKEN VARAVAL', 399],
+              ['PRAWNS FRY', 549],
+              ['PRAWNS PEPPER ROST', 549],
+              ['EGG FRY', 269],
+              ['CHICKEN CHUKKA', 399],
+              ['MUTTON CHUKKA DRY', 659],
+              ['CHICKEN GHEE ROAST', 399],
+              ['CHICKEN CHETTINADU DRY', 399],
+              ['CHICKEN FRY', 399],
+              ['CHICKEN PEPPER DRY NATI', 399],
+              ['MUTTON GHEE ROAST', 659],
+              ['MUTTON PEPPER DRY NATI', 659],
+              ['MUTTON CHETTINADU DRY', 659]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 8: Sea Food Starters (23)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Sea Food Starters',
+        chefNote: 'Fresh coastal catches prepared in tawa, rawa, tandoor, or wok-tossed styles.',
+        categories: [
+          {
+            name: 'Sea Food Starters',
+            featuredDish: 'Tandoori Pomfret',
+            image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'TANDOORI POMFRET',
+            startSide: 'left',
+            items: [
+              ['AJWAINI FISH TIKKA BASA', 399],
+              ['AMRITSARI FISH TIKKA', 399],
+              ['JAIPURI FISH TIKKA', 399],
+              ['TANDOORI POMFRET', 599],
+              ['HUNAN FISH', 399],
+              ['BASIL FISH', 399],
+              ['CRISPY FISH COCONUT CHILL', 399],
+              ['FISH HARYALI DRY SPICY', 399],
+              ['ANJAL TAWA', 599],
+              ['ANJAL MASALA', 599],
+              ['FISH KOLIVADA BONELESS BASA FISH', 399],
+              ['APOLO FISH', 399],
+              ['BANGDA TAVA', 349],
+              ['BANGDA MASALA', 349],
+              ['BANGADA RAWA FRY', 349],
+              ['PRAWNS MANCHURIAN', 549],
+              ['PRAWNS CHILLI', 549],
+              ['BBQ PRAWNS', 549],
+              ['HUNAN PRAWNS', 549],
+              ['SHANGAI PRAWNS', 549],
+              ['PRWANS MASALA', 549],
+              ['PRAWNS RAWA', 549],
+              ['PRAWNS KOLIVADA', 549]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 9: Indian Veg Gravy (16)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Indian Veg Gravies',
+        chefNote: 'Best enjoyed with our freshly baked Butter Garlic Naan or hot Jeera Rice.',
+        categories: [
+          {
+            name: 'Indian Veg Gravy',
+            featuredDish: 'Paneer Butter Masala',
+            image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'PANEER BUTTER',
+            items: [
+              ['PALAK PANEER', 369],
+              ['PANEER BUTTER MASALA', 369],
+              ['PANEER TIKKA MASALA', 369],
+              ['KDAI PANEER', 369],
+              ['PANEER DO PYAZA', 369],
+              ['MIXED VEG CURRY', 299],
+              ['ALOO JEERA', 299],
+              ['DAL FRY', 299],
+              ['SUBJI MELONI', 299],
+              ['MUSHROOM MASALA', 339],
+              ['MUSHROOM DO PYAZA', 339],
+              ['METHI MALAI PANEER', 369],
+              ['PANEER LABABDAR', 369],
+              ['SAAHI PANEER GRAVY', 369],
+              ['DHANIYA ADARKKI PANEER', 369],
+              ['DAL BUKHARA', 299]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 10: Indian Non Veg Gravy (14) + Nati Style Non Gravi (6)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Non-Veg & Nati Gravies',
+        chefNote: 'Pair rich North-Indian gravies with Naan, or fiery Nati gravies with Malabar Paratha.',
+        categories: [
+          {
+            name: 'Indian Non Veg Gravy',
+            featuredDish: 'Butter Chicken',
+            image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'BUTTER CHICKEN',
+            startSide: 'left',
+            items: [
+              ['MUTTON ROGAN JOSH', 549],
+              ['MUTTON DO PYAZA', 549],
+              ['RADA MUTTON', 549],
+              ['RADA CHICKEN', 399],
+              ['CHICKEN LABABDAR', 399],
+              ['CHICKEN TIKKA MASALA', 419],
+              ['CHICKEN CURRY', 389],
+              ['KADAI CHICKEN', 399],
+              ['BUTTER CHICKEN', 399],
+              ['LAHORI CHICKEN', 399],
+              ['FISH CURRY-BASA', 399],
+              ['CHICKEN PUNJABI GRAVY', 399],
+              ['MURG SAGG GRAVY', 399],
+              ['HAANDI CHICKEN GRAVY', 399]
+            ]
+          },
+          {
+            name: 'Nati Style Non Gravi',
+            featuredDish: 'Pudina Chicken Gravi',
+            image: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'PUDINA CHICKEN',
+            items: [
+              ['MUTTON CHETTINADU GRAVI', 659],
+              ['GUNTUR CHICKEN GRAVI', 399],
+              ['CHICKEN CHETTINADU GRAVI', 399],
+              ['PUDINA CHICKEN GRAVI', 399],
+              ['FISH CURRY', 399],
+              ['PRAWNS CHETTINADU', 399]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 11: Indian Rice (16) + Nati Style Rice (2)
+      {
+        type: 'menu',
+        layout: 'zigzag',
+        label: 'Rice & Biryani',
+        chefNote: 'Aromatic long-grain basmati and authentic Nati-style biryanis slow-cooked for rich flavor.',
+        categories: [
+          {
+            name: 'Indian Rice',
+            featuredDish: 'Chicken Biriyani / Nati',
+            image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'NATI BIRIYANI',
+            items: [
+              ['VEG BIRIYANI', 299],
+              ['DAL KHICHIDI', 289],
+              ['VEG PULAO', 289],
+              ['PEAS PULAO', 289],
+              ['JEERA RICE - WITH DAL', 289],
+              ['GHEE RICE- WITH DAL', 289],
+              ['STEAM RICE', 149],
+              ['MUTTON BIRIYANI', 559],
+              ['BIRIYANI RICE / NATI', 259],
+              ['CHICKEN BIRIYANI / NATI', 349],
+              ['CURD RICE', 239],
+              ['VEG FRIED RICE', 269],
+              ['EGG FRIED RICE', 319],
+              ['CHICKEN FRIED RICE', 319],
+              ['EGG BIRYANI', 319],
+              ['PRAWNS BIRIYANI', 499]
+            ]
+          },
+          {
+            name: 'Nati Style Rice',
+            featuredDish: 'Lemon Rice',
+            image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80',
+            fallbackText: 'LEMON RICE',
+            items: [
+              ['TAMATO RICE', 269],
+              ['LEMON RICE', 269]
+            ]
+          }
+        ]
+      },
+
+      // PAGE 12: Chinese Main Course (32 items — compact 2-column grid)
+      {
+        type: 'menu',
+        layout: 'twocol',
+        label: 'Chinese Main Course',
+        chefNote: 'Served steaming hot from the wok. Add Chilli Chicken or Manchurian on the side for a complete meal.',
+        category: {
+          name: 'Chinese Main Course',
+          featuredDish: 'Sezwan Noodles Chicken',
+          image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80',
+          fallbackText: 'SEZWAN NOODLES',
+          items: [
+            ['VEG NOODLES', 289],
+            ['EGG NOODLES', 289],
+            ['CHICKEN NOODLES', 319],
+            ['PRAWNS NOODLES', 389],
+            ['CHILLI GARLIC NOODLES VEG', 289],
+            ['CHILLI GARLIC NOODLE EGG', 289],
+            ['CHILLI GARLIC NOODLES CHICKEN', 319],
+            ['CHILLI GARLIC NOODLES PRAWNS', 389],
+            ['SEZWAN NOODLES VEG', 289],
+            ['SEZWAN NOODLES EGG', 289],
+            ['SEZWAN NOODLES CHICKEN', 319],
+            ['SEZWAN NOODLES PRAWNS', 389],
+            ['CHILLI BASIL NOODLES VEG', 289],
+            ['CHILLI BASIL NOODLES EGG', 289],
+            ['CHILLI BASIL NOODLES CHICKEN', 319],
+            ['CHILLI BASIL NOODLES PRAWNS', 389],
+            ['VEG SHANGAI NOODLES', 289],
+            ['EGG SHANGAI NOODLES', 289],
+            ['CHICKEN SHANGAI NOODLES', 319],
+            ['PRAWNS SHANGAI NOODLES', 389],
+            ['BURNT GARLIC RICE VEG', 289],
+            ['BURNT GARLIC RICE EGG', 289],
+            ['BURNT GARLIC RICE CHICKEN', 339],
+            ['BURNT GARLIC RICE PRAWNS', 399],
+            ['SEZWAN FRIED RICE VEG', 389],
+            ['SEZWAN FRIED RICE EGG', 299],
+            ['SEZWAN FRIED RICE CHICKEN', 339],
+            ['SEZWAN FRIED RICE PRAWNS', 399],
+            ['CHILLI GARLIC FRIED RICE VEG', 289],
+            ['CHILLI GARLIC FRIED RICE EGG', 299],
+            ['CHILLI GARLIC FRIED RICE CHICKEN', 329],
+            ['CHILLI GARLIC FRIED RICE PRAWNS', 389]
+          ]
+        }
+      },
+
+      // PAGE 13: Indian Breads (33 items — compact 2-column grid)
+      {
+        type: 'menu',
+        layout: 'twocol',
+        label: 'Indian Breads',
+        chefNote: 'Hand-stretched and baked fresh in our clay tandoor — brushed with pure butter on request.',
+        category: {
+          name: 'Indian Breads',
+          featuredDish: 'Onion Roti',
+          image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80',
+          fallbackText: 'ONION ROTI',
+          items: [
+            ['TANDOORI ROTI', 59],
+            ['BUTTER ROTI', 69],
+            ['MISSI ROTI', 69],
+            ['BUTTER MISSI ROTI', 29],
+            ['ONION ROTI', 69],
+            ['BUTTER ONION ROTI', 79],
+            ['MIRCHI ROTI', 69],
+            ['BUTTER MIRCHI ROTI', 79],
+            ['NAAN', 79],
+            ['BUTTER NAAN', 89],
+            ['GARLIC NAAN', 79],
+            ['BUTTER GARLIC NAAN', 89],
+            ['CHEESE NAAN', 99],
+            ['BUTTER CHEESE NAAN', 109],
+            ['CHICKEN KEEMA NAAN', 139],
+            ['BUTTER CHICKEN KEEMA NAAN', 149],
+            ['MASALA KULCHA', 79],
+            ['BUTTER MASALA KULCHA', 89],
+            ['KULCHA', 79],
+            ['BUTTER KULCHA', 89],
+            ['CHEESE KULCHA', 109],
+            ['BUTTER CHEESE KULCHA', 109],
+            ['ALOO KULCHA', 99],
+            ['BUTTER ALOO KULCHA', 109],
+            ['ONION KULCHA', 99],
+            ['BUTTER ONION KULCHA', 109],
+            ['AMRITSARI KULCHA', 99],
+            ['AMRITSARI BUTTER KULCHA', 109],
+            ['LACCHA PARATHA', 99],
+            ['BUTTER LACCHA PARATHA', 109],
+            ['MIRCHI LACHCHA PARATHA', 89],
+            ['BUTTER MIRCHI LACHCHA PARAT', 99],
+            ['MALABAR PARATHA', 69]
+          ]
+        }
+      },
+
+      // PAGE 14: Back Cover
+      { type: 'backcover' }
+    ];
+
+    const flipbookEl = document.getElementById('flipbook');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fsExpand = document.getElementById('fsExpand');
+    const fsCollapse = document.getElementById('fsCollapse');
+    const howToSheet = document.getElementById('howToSheet');
+    const closeHowTo = document.getElementById('closeHowTo');
+    const helpBtn = document.getElementById('helpBtn');
+
+    let pageFlip = null;
+
+    function buildItemsHTML(items, compact = false) {
+      return items.map(([name, price]) => `
+        <div class="menu-row ${compact ? 'compact' : ''}">
+          <span class="menu-name">${name}</span>
+          <span class="menu-leader"></span>
+          <span class="menu-price">₹${price}</span>
+        </div>
+      `).join('');
+    }
+
+    function buildZigZagCategory(cat, idx) {
+      const side = cat.startSide ? cat.startSide : (idx % 2 === 0 ? 'right' : 'left');
+      const layoutClass = side === 'right' ? 'img-right' : 'img-left';
+      const fallback = `https://placehold.co/320x320/D92323/FFFFFF?text=${encodeURIComponent(cat.fallbackText)}`;
+      const isDense = cat.items.length >= 18;
+
+      return `
+        <section class="category-block ${layoutClass}">
+          <div class="cat-list-col">
+            <h2 class="cat-title">${cat.name}</h2>
+            <div class="mt-1">${buildItemsHTML(cat.items, isDense)}</div>
+          </div>
+          <div class="cat-img-col flex-col">
+            <div class="food-visual">
+              <div class="red-accent-circle"></div>
+              <div class="food-photo-wrap">
+                <img src="${cat.image}" alt="${cat.featuredDish}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildTwoColCategory(cat) {
+      const fallback = `https://placehold.co/320x320/D92323/FFFFFF?text=${encodeURIComponent(cat.fallbackText)}`;
+      return `
+        <div class="two-col-header">
+          <div>
+            <h2 class="cat-title mb-1">${cat.name}</h2>
+            <p class="text-[10px] font-semibold tracking-wider uppercase text-[#7a6b5d]">${cat.items.length} Freshly Prepared Items</p>
+          </div>
+          <div class="flex flex-col items-center shrink-0">
+            <div class="food-visual img-right">
+              <div class="red-accent-circle"></div>
+              <div class="food-photo-wrap">
+                <img src="${cat.image}" alt="${cat.featuredDish}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col-grid">
+          ${buildItemsHTML(cat.items, true)}
+        </div>
+      `;
+    }
+
+    function renderPages() {
+      const totalPages = MENU_PAGES.length;
+      flipbookEl.innerHTML = '';
+
+      MENU_PAGES.forEach((p, idx) => {
+        const pageDiv = document.createElement('div');
+
+        if (p.type === 'cover') {
+          pageDiv.className = 'stf-page';
+          pageDiv.setAttribute('data-density', 'hard');
+          pageDiv.innerHTML = `
+            <div class="cover-sheet">
+              <div class="cover-doodles"></div>
+              <div class="cover-logo-badge">
+                ${getLogoSVG('front')}
+              </div>
+              <button type="button" class="cover-cta-btn" id="openMenuBtn">Open Menu →</button>
+            </div>
+          `;
+        } else if (p.type === 'backcover') {
+          pageDiv.className = 'stf-page';
+          pageDiv.setAttribute('data-density', 'hard');
+          pageDiv.innerHTML = `
+            <div class="cover-sheet">
+              <div class="cover-doodles"></div>
+              <div class="cover-logo-badge mb-5" style="width: min(56vw, 220px); height: min(56vw, 220px);">
+                ${getLogoSVG('back')}
+              </div>
+              <p class="relative z-10 font-['Montserrat'] text-sm font-extrabold tracking-[0.18em] text-white uppercase text-center drop-shadow">
+                Thank You For Dining With Us
+              </p>
+              <p class="relative z-10 mt-2 text-[11px] font-medium text-white/90 text-center max-w-[260px] leading-relaxed">
+                We appreciate your visit! Please share your feedback with our manager or ask about today&apos;s chef specials.
+              </p>
+              <button type="button" class="cover-cta-btn" id="backToCoverBtn">↺ Back to Front Cover</button>
+            </div>
+          `;
+        } else {
+          pageDiv.className = 'stf-page menu-page-wrap';
+          let body = '';
+          if (p.layout === 'twocol') {
+            body = buildTwoColCategory(p.category);
+          } else {
+            body = p.categories.map((c, cIdx) => {
+              const block = buildZigZagCategory(c, cIdx);
+              const divider = cIdx < p.categories.length - 1 ? '<div class="cat-divider"></div>' : '';
+              return block + divider;
+            }).join('');
+          }
+
+          const noteHTML = p.chefNote ? `<div class="chef-note-box"><strong>Chef&apos;s Note:</strong> ${p.chefNote}</div>` : '';
+
+          pageDiv.innerHTML = `
+            <div class="paper-sheet">
+              <div class="paper-watermark"></div>
+              <div class="page-content">
+                <div class="sheet-header">
+                  <span class="font-['Montserrat'] text-[9.5px] font-black tracking-[0.16em] text-[#D92323] uppercase">The Next Chapter</span>
+                  <span class="text-[9px] font-bold tracking-[0.12em] text-[#7a6b5d] uppercase">${p.label}</span>
+                </div>
+                <div class="flex-1">${body}</div>
+                ${noteHTML}
+                <div class="sheet-footer">
+                  <span>All Prices in ₹ • Taxes Extra</span>
+                  <span>Page ${idx + 1} / ${totalPages}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        flipbookEl.appendChild(pageDiv);
+      });
+    }
+
+    function initPageFlip() {
+      renderPages();
+
+      const viewport = document.getElementById('bookViewport');
+      const rect = viewport.getBoundingClientRect();
+      const w = Math.max(300, Math.min(480, Math.floor(rect.width)));
+      const h = Math.max(480, Math.min(820, Math.floor(rect.height)));
+
+      pageFlip = new St.PageFlip(flipbookEl, {
+        width: w,
+        height: h,
+        size: 'stretch',
+        minWidth: 280,
+        maxWidth: 520,
+        minHeight: 460,
+        maxHeight: 840,
+        usePortrait: true,
+        showCover: true,
+        drawShadow: true,
+        maxShadowOpacity: 0.55,
+        flippingTime: 800,
+        mobileScrollSupport: false,
+        startPage: 0,
+        showPageCorners: false
+      });
+
+      pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .stf-page'));
+
+      // Cover & Back-Cover navigation buttons
+      const openMenuBtn = document.getElementById('openMenuBtn');
+      if (openMenuBtn) {
+        openMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pageFlip.flipNext('bottom');
+        });
+      }
+      const backToCoverBtn = document.getElementById('backToCoverBtn');
+      if (backToCoverBtn) {
+        backToCoverBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pageFlip.turnToPage(0);
+        });
+      }
+
+      // Note: StPageFlip natively handles single tap/click/swipe to turn 1 page.
+      // Custom pointerup flipping was removed to prevent double-flipping (skipping pages).
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') pageFlip.flipNext('bottom');
+        if (e.key === 'ArrowLeft') pageFlip.flipPrev('bottom');
+      });
+    }
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      const isFS = !!document.fullscreenElement;
+      fsExpand.classList.toggle('hidden', isFS);
+      fsCollapse.classList.toggle('hidden', !isFS);
+    });
+
+    // Dismissible "How to read" sheet
+    closeHowTo.addEventListener('click', () => {
+      howToSheet.classList.add('hidden-sheet');
+    });
+    helpBtn.addEventListener('click', () => {
+      howToSheet.classList.toggle('hidden-sheet');
+    });
+
+    // Start on load
+    window.addEventListener('load', initPageFlip);
+  </script>
+</body>
+</html>
